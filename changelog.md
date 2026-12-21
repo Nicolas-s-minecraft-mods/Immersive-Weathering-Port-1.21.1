@@ -1,3 +1,15 @@
+# V2.0.0
+
+## Minecraft 26.1.2
+
+- The mod runs on Minecraft 26.1.2 with NeoForge 26.1.2.130 and Moonlight Lib 26.1.2-4.4.5.
+- The mod is NeoForge only.
+- The data packs and the resource packs use the Minecraft 26.1.2 formats.
+- Data tags control crop, bamboo, mushroom and rabbit food behavior.
+- Pale oak has bark and leaf piles.
+- The French translation has all the configuration texts.
+- Charred blocks ignore projectile hits.
+
 # V1.0.3 (beta)
 
 Hotfix on top of V1.0.2. One crash fix surfaced after the V1.0.2 release.
