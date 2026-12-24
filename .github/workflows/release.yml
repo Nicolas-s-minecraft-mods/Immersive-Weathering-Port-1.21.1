@@ -1,0 +1,130 @@
+name: Release
+
+# A push to main makes a release when the tag of the version does not exist.
+# The version is mod_version in gradle.properties. The tag is v<version>.
+# The workflow builds the jar, starts the GameTest server, then creates a GitHub Release with the jar.
+# The release notes are the section "# V<version>" of changelog.md.
+# To run the workflow again after a failure, use "Run workflow" on main.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      exists: ${{ steps.version.outputs.exists }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          if [ -z "$version" ]; then
+            echo "gradle.properties has no mod_version." >&2
+            exit 1
+          fi
+          tag="v${version}"
+          exists=false
+          if git rev-parse -q --verify "refs/tags/${tag}" > /dev/null; then
+            exists=true
+            echo "The tag \`${tag}\` exists: no release." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Release: \`${tag}\`." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          {
+            echo "version=${version}"
+            echo "tag=${tag}"
+            echo "exists=${exists}"
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build and test
+    needs: version
+    if: needs.version.outputs.exists == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up the build
+        uses: ./.github/actions/setup-build
+
+      - name: Build
+        run: ./gradlew build --stacktrace
+
+      - name: GameTest server
+        run: ./gradlew runGameTestServer --stacktrace
+
+      - name: Upload the jar
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: immersive_weathering
+          path: build/libs/immersive_weathering-${{ needs.version.outputs.version }}.jar
+          if-no-files-found: error
+
+  github-release:
+    name: GitHub Release
+    needs: [version, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      TAG: ${{ needs.version.outputs.tag }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the jar
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: immersive_weathering
+          path: build/libs
+
+      - name: Write the release notes
+        run: |
+          mkdir -p build
+          awk -v heading="# V${VERSION}" '
+            $0 == heading { found = 1; next }
+            found && /^# / { exit }
+            found { print }
+          ' changelog.md > build/release-notes.md
+          if ! grep -q '[^[:space:]]' build/release-notes.md; then
+            echo "changelog.md has no section \"# V${VERSION}\"." >&2
+            exit 1
+          fi
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$TAG" "build/libs/immersive_weathering-${VERSION}.jar" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Immersive Weathering ${VERSION} for Minecraft 26.1.2" \
+            --notes-file build/release-notes.md

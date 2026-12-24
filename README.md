@@ -29,6 +29,13 @@ To load the mod and all its data in a test server, run:
 ./gradlew runGameTestServer
 ```
 
+## Release
+
+A push to `main` makes a release when the tag `v<mod_version>` does not exist. The workflow
+`.github/workflows/release.yml` builds the jar, starts the GameTest server and creates a GitHub Release with the jar.
+The release notes are the section `# V<mod_version>` of `changelog.md`. To make a release, change `mod_version` in
+`gradle.properties` and add its section to `changelog.md`.
+
 ## Translations
 
 The mod has English (`en_us.json`) and French (`fr_fr.json`) texts in
