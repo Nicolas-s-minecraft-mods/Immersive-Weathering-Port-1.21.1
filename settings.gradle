@@ -1,15 +1,18 @@
 pluginManagement {
     repositories {
-        maven { url "https://maven.fabricmc.net/" }
-        maven { url "https://maven.architectury.dev/" }
-        maven { url "https://maven.neoforged.net/releases/" }
-        maven { url "https://maven.minecraftforge.net/" }
         gradlePluginPortal()
+        maven {
+            name = 'NeoForged'
+            url = 'https://maven.neoforged.net/releases'
+            content {
+                includeGroup 'net.neoforged'
+            }
+        }
     }
 }
 
-include("common")
-include("fabric")
-include("neoforge")
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
 
-rootProject.name = "immersive_weathering-mod"
+rootProject.name = 'immersive_weathering'

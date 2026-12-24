@@ -1,0 +1,138 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "immersive_weathering:supporter",
+    "entries": [
+      {
+        "threshold": 0.1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_bee"
+        }
+      },
+      {
+        "threshold": 0.11,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_jar"
+        }
+      },
+      {
+        "threshold": 0.12,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_bob"
+        }
+      },
+      {
+        "threshold": 0.2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_ace"
+        }
+      },
+      {
+        "threshold": 0.201,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_aro"
+        }
+      },
+      {
+        "threshold": 0.202,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_bi"
+        }
+      },
+      {
+        "threshold": 0.203,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_enby"
+        }
+      },
+      {
+        "threshold": 0.204,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_gay"
+        }
+      },
+      {
+        "threshold": 0.205,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_lesbian"
+        }
+      },
+      {
+        "threshold": 0.206,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_rainbow"
+        }
+      },
+      {
+        "threshold": 0.207,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_trans"
+        }
+      },
+      {
+        "threshold": 0.208,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_pan"
+        }
+      },
+      {
+        "threshold": 0.209,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_intersex"
+        }
+      },
+      {
+        "threshold": 0.21,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_genderqueer"
+        }
+      },
+      {
+        "threshold": 0.211,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_fluid"
+        }
+      },
+      {
+        "threshold": 0.3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_flax"
+        }
+      },
+      {
+        "threshold": 0.31,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_nekomaster"
+        }
+      },
+      {
+        "threshold": 0.32,
+        "model": {
+          "type": "minecraft:model",
+          "model": "immersive_weathering:item/flower_crown_akashii"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "immersive_weathering:item/flower_crown"
+    }
+  }
+}
